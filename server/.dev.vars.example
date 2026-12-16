@@ -1,0 +1,19 @@
+# Local Wrangler development secrets (DO NOT commit .dev.vars)
+# Generate strong random secrets before running in production:
+#   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+ENVIRONMENT=development
+JWT_SECRET=replace-with-local-dev-jwt-secret-at-least-32-chars
+JWT_REFRESH_SECRET=replace-with-local-dev-refresh-secret-at-least-32-chars
+QR_SIGNING_SECRET=replace-with-qr-hmac-secret-at-least-32-chars
+ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+
+# Optional Web Push VAPID keys (leave empty in local dev to skip external push delivery cleanly)
+# Generate with: npx web-push generate-vapid-keys
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=
+VAPID_SUBJECT=mailto:admin@campuspulse.edu
+
+# Optional Gemini AI configuration for Phase 8 Document Assistant (empty = local keyword RAG fallback)
+GEMINI_API_KEY=
+GEMINI_CHAT_MODEL=gemini-2.5-flash
+GEMINI_EMBEDDING_MODEL=gemini-embedding-001

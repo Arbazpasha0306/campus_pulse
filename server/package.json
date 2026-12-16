@@ -1,0 +1,20 @@
+{
+  "name": "campuspulse-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.js",
+    "db:migrate:local": "wrangler d1 migrations apply campuspulse-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply campuspulse-db --remote",
+    "db:seed:local": "wrangler d1 execute campuspulse-db --local --file=../database/seed.sql"
+  },
+  "dependencies": {
+    "hono": "^4.7.6"
+  },
+  "devDependencies": {
+    "wrangler": "^4.10.0"
+  }
+}
