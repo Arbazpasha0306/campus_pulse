@@ -22,12 +22,6 @@ database_name = "campuspulse-db"
 database_id = "c449eb2d-5aac-45c8-b419-6dacb1ac4ca4"
 migrations_dir = "../database/migrations"
 
-# Cloudflare R2 Private Object Storage Binding
-[[r2_buckets]]
-binding = "STORAGE"
-bucket_name = "campuspulse-storage"
-preview_bucket_name = "campuspulse-storage-preview"
-
 # Secrets (set via `wrangler secret put <NAME>` for production, and `.dev.vars` locally):
 # - JWT_SECRET
 # - JWT_REFRESH_SECRET

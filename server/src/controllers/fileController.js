@@ -1,7 +1,13 @@
 import { ROLES } from '../config/constants.js';
 import { uploadFileToR2 } from '../services/fileService.js';
 import { logAudit } from '../services/auditService.js';
-import { badRequest, forbidden, notFound, unauthorized } from '../utils/errors.js';
+import {
+  badRequest,
+  forbidden,
+  notFound,
+  serviceUnavailable,
+  unauthorized,
+} from '../utils/errors.js';
 import { created, ok } from '../utils/response.js';
 
 export async function uploadFile(c) {
@@ -57,7 +63,7 @@ export async function getFile(c) {
   }
 
   if (!c.env.STORAGE) {
-    throw badRequest('Object storage binding is not configured');
+    throw serviceUnavailable('File storage is unavailable; configure the STORAGE binding to enable file operations');
   }
 
   const object = await c.env.STORAGE.get(fileRecord.object_key);
@@ -96,9 +102,11 @@ export async function deleteFile(c) {
     throw forbidden('Only the uploader or an admin can delete this file');
   }
 
-  if (c.env.STORAGE) {
-    await c.env.STORAGE.delete(fileRecord.object_key);
+  if (!c.env.STORAGE) {
+    throw serviceUnavailable('File storage is unavailable; configure the STORAGE binding to enable file operations');
   }
+
+  await c.env.STORAGE.delete(fileRecord.object_key);
   await c.env.DB.prepare('DELETE FROM files WHERE id = ?').bind(id).run();
 
   await logAudit(c.env.DB, {

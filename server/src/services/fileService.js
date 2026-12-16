@@ -4,7 +4,7 @@ import {
   FILE_CATEGORIES,
 } from '../config/constants.js';
 import { generateId } from '../utils/crypto.js';
-import { badRequest } from '../utils/errors.js';
+import { badRequest, serviceUnavailable } from '../utils/errors.js';
 import { sanitizeFilename } from '../validators/common.js';
 
 const DEFAULT_MAX_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -38,7 +38,7 @@ function matchesSignature(bytes, mimeType) {
  */
 export async function uploadFileToR2(env, { file, category, userId, isPublic = false }) {
   if (!env.STORAGE) {
-    throw badRequest('Object storage binding is not configured');
+    throw serviceUnavailable('File storage is unavailable; configure the STORAGE binding to enable file operations');
   }
   if (!file || typeof file.arrayBuffer !== 'function') {
     throw badRequest('A valid file upload is required');

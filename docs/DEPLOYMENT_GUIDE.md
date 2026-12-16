@@ -23,6 +23,8 @@ git push -u origin main
 
 All commands below run inside the `server/` directory.
 
+The current deployment profile uses D1 only. R2 is optional; without its binding, file upload, download, and deletion endpoints return `503 Service Unavailable`. Add the R2 binding and provision the buckets before enabling those features.
+
 ### 2.1 Install Dependencies & Authenticate Wrangler
 
 ```bash

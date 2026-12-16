@@ -38,3 +38,7 @@ export function conflict(message = 'Resource already exists') {
 export function tooManyRequests(message = 'Too many requests, please try again later') {
   return new AppError(429, 'RATE_LIMITED', message);
 }
+
+export function serviceUnavailable(message = 'Service temporarily unavailable') {
+  return new AppError(503, 'SERVICE_UNAVAILABLE', message);
+}
